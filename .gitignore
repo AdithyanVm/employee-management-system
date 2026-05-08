@@ -1,0 +1,4 @@
+**pycache**/
+*.pyc
+employees.db
+venv/

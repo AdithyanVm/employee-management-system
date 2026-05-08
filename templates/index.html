@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-blur blur-one"></div>
+    <div class="background-blur blur-two"></div>
+
+    <main class="page-shell">
+        <section class="hero">
+            <div>
+                <h1>Employee Management System</h1>
+            </div>
+            <div class="stats-card">
+                <span class="stats-label">Active Employees</span>
+                <strong id="activeCount">0</strong>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel form-panel">
+                <div class="panel-head">
+                    <h2 id="formTitle">Add Employee</h2>
+                    <button id="resetButton" class="ghost-button" type="button">Reset</button>
+                </div>
+
+                <form id="employeeForm" class="employee-form">
+                    <input type="hidden" id="employeeId">
+
+                    <label>
+                        <span>Name</span>
+                        <input type="text" id="name" placeholder="Enter employee name" required>
+                    </label>
+
+                    <label>
+                        <span>Email</span>
+                        <input type="email" id="email" placeholder="name@company.com" required>
+                    </label>
+
+                    <label>
+                        <span>Department</span>
+                        <input type="text" id="department" placeholder="HR, IT, Sales" required>
+                    </label>
+
+                    <label>
+                        <span>Salary</span>
+                        <input type="number" id="salary" placeholder="50000" min="0" step="0.01" required>
+                    </label>
+
+                    <button class="primary-button" type="submit" id="submitButton">Add Employee</button>
+                </form>
+
+                <p id="message" class="message"></p>
+
+                <div class="fetch-box">
+                    <h3>Fetch Employee by ID</h3>
+                    <div class="fetch-row">
+                        <input type="number" id="searchEmployeeId" placeholder="Enter employee ID" min="1">
+                        <button class="ghost-button" type="button" id="searchEmployeeButton">Fetch</button>
+                    </div>
+                    <div id="searchResult" class="search-result"></div>
+                </div>
+            </article>
+
+            <article class="panel list-panel">
+                <div class="panel-head">
+                    <h2>Active Employees</h2>
+                    <button id="refreshButton" class="ghost-button" type="button">Refresh</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading employees...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
