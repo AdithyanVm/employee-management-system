@@ -89,19 +89,3 @@ web: gunicorn app:app
 - `DELETE /delete_employee/<id>` — Soft delete (sets `status='INACTIVE'`)
 - `PUT /reactivate_employee/<id>` — Reactivate a soft-deleted employee
 
-### Notes on behaviour
-
-- Emails are unique (case-insensitive) — duplicate emails are rejected.
-- Soft delete keeps the row in the database but changes the `status`, so data is retained for audits.
-
-## Compatibility Checks
-
-- The Flask app object is named `app` in `app.py`, and the main file is `app.py`, which makes the project compatible with `gunicorn` and Render-style deployments.
-
-## Security & Next Steps
-
-- For production, move from SQLite to a managed database (Postgres), add environment-based configuration, and secure the app (authentication) if required.
-
----
-
-If you want, I can also add a small `Dockerfile` or example Render settings to make deployment steps even easier.
